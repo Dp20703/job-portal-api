@@ -38,8 +38,13 @@
             },
             "url": {
               "raw": "{{baseUrl}}/auth/login",
-              "host": ["{{baseUrl}}"],
-              "path": ["auth", "login"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
             }
           },
           "response": []
@@ -57,8 +62,13 @@
             ],
             "url": {
               "raw": "{{baseUrl}}/auth/me",
-              "host": ["{{baseUrl}}"],
-              "path": ["auth", "me"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ]
             }
           },
           "response": []
@@ -79,8 +89,13 @@
             },
             "url": {
               "raw": "{{baseUrl}}/auth/register",
-              "host": ["{{baseUrl}}"],
-              "path": ["auth", "register"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
             }
           },
           "response": []
@@ -103,8 +118,12 @@
             ],
             "url": {
               "raw": "{{baseUrl}}/resume",
-              "host": ["{{baseUrl}}"],
-              "path": ["resume"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "resume"
+              ]
             }
           },
           "response": []
@@ -133,8 +152,13 @@
             },
             "url": {
               "raw": "{{baseUrl}}/resume/upload",
-              "host": ["{{baseUrl}}"],
-              "path": ["resume", "upload"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "resume",
+                "upload"
+              ]
             }
           },
           "response": []
@@ -146,13 +170,31 @@
       "item": [
         {
           "name": "Get All Jobs",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const jobs = pm.response.json().jobs;\r",
+                  "if (jobs && jobs.length) pm.collectionVariables.set(\"jobId\", jobs[0]._id);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
           "request": {
             "method": "GET",
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/jobs",
-              "host": ["{{baseUrl}}"],
-              "path": ["jobs"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "jobs"
+              ]
             }
           },
           "response": []
@@ -164,8 +206,13 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/jobs/6b143e5b55ebc8b3dce58029",
-              "host": ["{{baseUrl}}"],
-              "path": ["jobs", "6b143e5b55ebc8b3dce58029"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "jobs",
+                "6b143e5b55ebc8b3dce58029"
+              ]
             }
           },
           "response": []
@@ -183,8 +230,14 @@
             ],
             "url": {
               "raw": "{{baseUrl}}/jobs/6b143e5b55ebc8b3dce58029/apply",
-              "host": ["{{baseUrl}}"],
-              "path": ["jobs", "6b143e5b55ebc8b3dce58029", "apply"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "jobs",
+                "6b143e5b55ebc8b3dce58029",
+                "apply"
+              ]
             }
           },
           "response": []
@@ -207,8 +260,12 @@
             ],
             "url": {
               "raw": "{{baseUrl}}/applications",
-              "host": ["{{baseUrl}}"],
-              "path": ["applications"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "applications"
+              ]
             }
           },
           "response": []
@@ -230,8 +287,14 @@
         "url": {
           "raw": "https://job-portal-api-ayob.onrender.com/health",
           "protocol": "https",
-          "host": ["job-portal-api-ayob", "onrender", "com"],
-          "path": ["health"]
+          "host": [
+            "job-portal-api-ayob",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "health"
+          ]
         }
       },
       "response": []
@@ -244,7 +307,9 @@
         "type": "text/javascript",
         "packages": {},
         "requests": {},
-        "exec": [""]
+        "exec": [
+          ""
+        ]
       }
     },
     {
@@ -253,7 +318,9 @@
         "type": "text/javascript",
         "packages": {},
         "requests": {},
-        "exec": [""]
+        "exec": [
+          ""
+        ]
       }
     }
   ],
