@@ -39,7 +39,7 @@ job-portal-api/
 │   ├── utils/
 │   ├── app.js
 │   └── server.js
-├── postman/JobPortal.postman_collection.json
+├── postman/job_portal_api.postman_collection.json
 ├── .env.example
 ├── package.json
 └── README.md
@@ -104,6 +104,34 @@ JWT_EXPIRES_IN=7d
 
 ---
 
+## Demo Data
+
+All examples below use the same dummy data, so you can follow the flow from top to bottom.
+
+**Demo candidate**
+
+| Field    | Value                                          |
+| -------- | ---------------------------------------------- |
+| Name     | Aarav Mehta                                    |
+| Email    | `aarav.mehta@example.com`                      |
+| Password | `Demo@1234`                                    |
+| Resume   | `aarav_mehta_resume.pdf` (any small PDF works) |
+
+**Sample jobs (created by `npm run seed`)**
+
+| #   | Title                     | Company             | Location  | Type       | Salary         |
+| --- | ------------------------- | ------------------- | --------- | ---------- | -------------- |
+| 1   | Node.js Backend Developer | TechNova Solutions  | Ahmedabad | Full-time  | 4-6 LPA        |
+| 2   | React Frontend Developer  | PixelCraft Labs     | Remote    | Full-time  | 4-7 LPA        |
+| 3   | Full Stack Intern         | CodeBridge Infotech | Ahmedabad | Internship | 8k-12k / month |
+| 4   | Python Developer          | DataWave Systems    | Pune      | Full-time  | 5-8 LPA        |
+| 5   | UI/UX Designer            | Designly Studio     | Remote    | Contract   | 30-50k / month |
+| 6   | QA Engineer               | BugHunters Pvt Ltd  | Bengaluru | Part-time  | 20-30k / month |
+
+> IDs, tokens and timestamps in the sample responses are placeholders. Your own values will differ.
+
+---
+
 ## API Documentation
 
 **Base URL:** `https://job-portal-api-ayob.onrender.com`
@@ -138,6 +166,18 @@ All responses are JSON. Errors use this format:
 
 ---
 
+### 0. Health Check
+
+`GET /health`
+
+Response `200 OK`:
+
+```json
+{ "status": "ok" }
+```
+
+---
+
 ### 1. Register
 
 `POST /api/auth/register`
@@ -146,9 +186,9 @@ Request:
 
 ```json
 {
-  "name": "Darshan",
-  "email": "darshan@example.com",
-  "password": "secret123"
+  "name": "Aarav Mehta",
+  "email": "aarav.mehta@example.com",
+  "password": "Demo@1234"
 }
 ```
 
@@ -159,14 +199,26 @@ Response `201 Created`:
   "success": true,
   "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
   "user": {
-    "id": "665f1c2a9b1e4a0012ab34cd",
-    "name": "Darshan",
-    "email": "darshan@example.com"
+    "id": "6750a1c3e4b0f2a1b8c9d001",
+    "name": "Aarav Mehta",
+    "email": "aarav.mehta@example.com"
   }
 }
 ```
 
-Errors: `400` missing fields / invalid email / password under 6 characters, `409` `Email already registered`.
+Errors:
+
+```json
+{ "success": false, "message": "Name, email and password are required" }
+```
+
+(`400`, also returned for `Invalid email format` and `Password must be at least 6 characters`)
+
+```json
+{ "success": false, "message": "Email already registered" }
+```
+
+(`409`)
 
 ---
 
@@ -178,8 +230,8 @@ Request:
 
 ```json
 {
-  "email": "darshan@example.com",
-  "password": "secret123"
+  "email": "aarav.mehta@example.com",
+  "password": "Demo@1234"
 }
 ```
 
@@ -190,9 +242,9 @@ Response `200 OK`:
   "success": true,
   "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
   "user": {
-    "id": "665f1c2a9b1e4a0012ab34cd",
-    "name": "Darshan",
-    "email": "darshan@example.com"
+    "id": "6750a1c3e4b0f2a1b8c9d001",
+    "name": "Aarav Mehta",
+    "email": "aarav.mehta@example.com"
   }
 }
 ```
@@ -215,21 +267,25 @@ Response `200 OK`:
 {
   "success": true,
   "user": {
-    "id": "665f1c2a9b1e4a0012ab34cd",
-    "name": "Darshan",
-    "email": "darshan@example.com",
+    "id": "6750a1c3e4b0f2a1b8c9d001",
+    "name": "Aarav Mehta",
+    "email": "aarav.mehta@example.com",
     "resume": {
-      "_id": "665f1d7e9b1e4a0012ab34ef",
-      "originalName": "darshan_resume.pdf",
+      "_id": "6750a2f5e4b0f2a1b8c9d002",
+      "originalName": "aarav_mehta_resume.pdf",
       "mimeType": "application/pdf",
       "size": 184320,
-      "createdAt": "2026-12-05T10:15:00.000Z"
+      "createdAt": "2026-12-06T09:15:00.000Z"
     }
   }
 }
 ```
 
-`resume` is `null` until a resume is uploaded. Error `401` if the token is missing or invalid.
+`resume` is `null` until a resume is uploaded. Error `401` if the token is missing or invalid:
+
+```json
+{ "success": false, "message": "Not authorized, token missing" }
+```
 
 ---
 
@@ -242,7 +298,7 @@ Request: `multipart/form-data` with one file field named **`resume`** (PDF, DOC 
 ```bash
 curl -X POST https://job-portal-api-ayob.onrender.com/api/resume/upload \
   -H "Authorization: Bearer <token>" \
-  -F "resume=@/path/to/resume.pdf"
+  -F "resume=@/path/to/aarav_mehta_resume.pdf"
 ```
 
 Response `201 Created`:
@@ -252,11 +308,11 @@ Response `201 Created`:
   "success": true,
   "message": "Resume uploaded successfully",
   "resume": {
-    "id": "665f1d7e9b1e4a0012ab34ef",
-    "originalName": "darshan_resume.pdf",
+    "id": "6750a2f5e4b0f2a1b8c9d002",
+    "originalName": "aarav_mehta_resume.pdf",
     "mimeType": "application/pdf",
     "size": 184320,
-    "uploadedAt": "2026-12-05T10:15:00.000Z"
+    "uploadedAt": "2026-12-06T09:15:00.000Z"
   }
 }
 ```
@@ -298,15 +354,15 @@ Returns the file of your current resume with the correct `Content-Type`. Error `
 
 `GET /api/jobs` or `GET /api/jobs?search=node`
 
-Response `200 OK`:
+Response `200 OK` (`/api/jobs?search=node`):
 
 ```json
 {
   "success": true,
-  "count": 6,
+  "count": 1,
   "jobs": [
     {
-      "_id": "665f1b4e9b1e4a0012ab3401",
+      "_id": "6750a0b1e4b0f2a1b8c9e001",
       "title": "Node.js Backend Developer",
       "company": "TechNova Solutions",
       "location": "Ahmedabad",
@@ -314,20 +370,20 @@ Response `200 OK`:
       "salary": "4-6 LPA",
       "description": "Build and maintain REST APIs using Node.js and MongoDB.",
       "requirements": ["Node.js", "Express", "MongoDB"],
-      "createdAt": "2026-12-05T09:00:00.000Z",
-      "updatedAt": "2026-12-05T09:00:00.000Z"
+      "createdAt": "2026-12-06T08:00:00.000Z",
+      "updatedAt": "2026-12-06T08:00:00.000Z"
     }
   ]
 }
 ```
 
-(Shortened to one job.)
+Without `search`, all 6 seeded jobs are returned (`"count": 6`).
 
 ---
 
 ### 7. Get Job by ID
 
-`GET /api/jobs/:id`
+`GET /api/jobs/6750a0b1e4b0f2a1b8c9e001`
 
 Response `200 OK`:
 
@@ -335,7 +391,7 @@ Response `200 OK`:
 {
   "success": true,
   "job": {
-    "_id": "665f1b4e9b1e4a0012ab3401",
+    "_id": "6750a0b1e4b0f2a1b8c9e001",
     "title": "Node.js Backend Developer",
     "company": "TechNova Solutions",
     "location": "Ahmedabad",
@@ -347,19 +403,31 @@ Response `200 OK`:
 }
 ```
 
-Errors: `404` `Job not found`, `400` `Invalid ID`.
+Errors:
+
+```json
+{ "success": false, "message": "Job not found" }
+```
+
+(`404`)
+
+```json
+{ "success": false, "message": "Invalid ID" }
+```
+
+(`400`)
 
 ---
 
 ### 8. Apply to a Job
 
-`POST /api/jobs/:id/apply` (auth required, resume must be uploaded first)
+`POST /api/jobs/6750a0b1e4b0f2a1b8c9e001/apply` (auth required, resume must be uploaded first)
 
 Request (body is optional):
 
 ```json
 {
-  "coverLetter": "I am excited to apply for this role."
+  "coverLetter": "Hello, I am a full-stack developer with hands-on Node.js and MongoDB experience, and I would love to contribute to the TechNova backend team."
 }
 ```
 
@@ -370,14 +438,14 @@ Response `201 Created`:
   "success": true,
   "message": "Application submitted successfully",
   "application": {
-    "id": "665f1e909b1e4a0012ab3502",
+    "id": "6750a3d8e4b0f2a1b8c9f001",
     "job": {
-      "id": "665f1b4e9b1e4a0012ab3401",
+      "id": "6750a0b1e4b0f2a1b8c9e001",
       "title": "Node.js Backend Developer",
       "company": "TechNova Solutions"
     },
     "status": "Applied",
-    "appliedAt": "2026-12-05T10:20:00.000Z"
+    "appliedAt": "2026-12-06T09:20:00.000Z"
   }
 }
 ```
@@ -416,28 +484,74 @@ Response `200 OK`:
   "count": 1,
   "applications": [
     {
-      "_id": "665f1e909b1e4a0012ab3502",
-      "user": "665f1c2a9b1e4a0012ab34cd",
+      "_id": "6750a3d8e4b0f2a1b8c9f001",
+      "user": "6750a1c3e4b0f2a1b8c9d001",
       "job": {
-        "_id": "665f1b4e9b1e4a0012ab3401",
+        "_id": "6750a0b1e4b0f2a1b8c9e001",
         "title": "Node.js Backend Developer",
         "company": "TechNova Solutions",
         "location": "Ahmedabad",
         "type": "Full-time"
       },
       "resume": {
-        "_id": "665f1d7e9b1e4a0012ab34ef",
-        "originalName": "darshan_resume.pdf",
+        "_id": "6750a2f5e4b0f2a1b8c9d002",
+        "originalName": "aarav_mehta_resume.pdf",
         "mimeType": "application/pdf",
         "size": 184320
       },
-      "coverLetter": "I am excited to apply for this role.",
+      "coverLetter": "Hello, I am a full-stack developer with hands-on Node.js and MongoDB experience, and I would love to contribute to the TechNova backend team.",
       "status": "Applied",
-      "createdAt": "2026-12-05T10:20:00.000Z",
-      "updatedAt": "2026-12-05T10:20:00.000Z"
+      "createdAt": "2026-12-06T09:20:00.000Z",
+      "updatedAt": "2026-12-06T09:20:00.000Z"
     }
   ]
 }
+```
+
+---
+
+## Quick Demo Walkthrough (cURL)
+
+Run these in order. Replace `<token>` with the token from step 2 and `<jobId>` with an `_id` from step 3.
+
+```bash
+BASE=https://job-portal-api-ayob.onrender.com
+
+# 1. Register
+curl -X POST $BASE/api/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Aarav Mehta","email":"aarav.mehta@example.com","password":"Demo@1234"}'
+
+# 2. Login (copy the token from the response)
+curl -X POST $BASE/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"aarav.mehta@example.com","password":"Demo@1234"}'
+
+# 3. List jobs (copy any job _id)
+curl $BASE/api/jobs
+
+# 4. Try to apply before uploading a resume -> 400
+curl -X POST $BASE/api/jobs/<jobId>/apply \
+  -H "Authorization: Bearer <token>"
+
+# 5. Upload resume
+curl -X POST $BASE/api/resume/upload \
+  -H "Authorization: Bearer <token>" \
+  -F "resume=@aarav_mehta_resume.pdf"
+
+# 6. Apply to the job -> 201
+curl -X POST $BASE/api/jobs/<jobId>/apply \
+  -H "Authorization: Bearer <token>" \
+  -H "Content-Type: application/json" \
+  -d '{"coverLetter":"I would love to join your team."}'
+
+# 7. Apply again -> 409 (already applied)
+curl -X POST $BASE/api/jobs/<jobId>/apply \
+  -H "Authorization: Bearer <token>"
+
+# 8. View my applications
+curl $BASE/api/applications \
+  -H "Authorization: Bearer <token>"
 ```
 
 ---
@@ -457,7 +571,7 @@ Response `200 OK`:
 
 ## Testing with Postman
 
-1. Import `postman/JobPortal.postman_collection.json` into Postman.
+1. Import `postman/job_portal_api.postman_collection.json` into Postman.
 2. The collection variable `baseUrl` is set to the live URL; change it to `http://localhost:5000` for local testing.
 3. Run in order: **Register**, **Login** (saves the token automatically), **Get All Jobs** (saves a job ID automatically), **Upload Resume** (select a file), **Apply To Job**, **My Applications**.
 

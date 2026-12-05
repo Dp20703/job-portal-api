@@ -20,7 +20,8 @@ app.get("/", (req, res) =>
     health: "/health",
   }),
 );
-app.get("/health", (req, res) => res.json({ status: "ok" }));
+
+app.get("/api/health", (req, res) => res.json({ status: "ok" }));
 
 const authLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 50 });
 

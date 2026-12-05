@@ -205,13 +205,13 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/jobs/6b143e5b55ebc8b3dce58029",
+              "raw": "{{baseUrl}}/jobs/{{jobId}}",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "jobs",
-                "6b143e5b55ebc8b3dce58029"
+                "{{jobId}}"
               ]
             }
           },
@@ -229,13 +229,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/jobs/6b143e5b55ebc8b3dce58029/apply",
+              "raw": "{{baseUrl}}/jobs/{{jobId}}/apply",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "jobs",
-                "6b143e5b55ebc8b3dce58029",
+                "{{jobId}}",
                 "apply"
               ]
             }
@@ -268,7 +268,141 @@
               ]
             }
           },
-          "response": []
+          "response": [
+            {
+              "name": "My Applications",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/applications",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "applications"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": ":status",
+                  "value": 200
+                },
+                {
+                  "key": "date",
+                  "value": "Sat, 05 Dec 2026 22:07:31 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "content-length",
+                  "value": "361"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "content-encoding",
+                  "value": "br"
+                },
+                {
+                  "key": "content-security-policy",
+                  "value": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+                },
+                {
+                  "key": "cross-origin-opener-policy",
+                  "value": "same-origin"
+                },
+                {
+                  "key": "cross-origin-resource-policy",
+                  "value": "same-origin"
+                },
+                {
+                  "key": "etag",
+                  "value": "W/\"45e-grxCKv43jjfI8avXwIaVG5D4Sfo\""
+                },
+                {
+                  "key": "origin-agent-cluster",
+                  "value": "?1"
+                },
+                {
+                  "key": "referrer-policy",
+                  "value": "no-referrer"
+                },
+                {
+                  "key": "rndr-id",
+                  "value": "7080d15d-eaf3-4b46"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "strict-transport-security",
+                  "value": "max-age=31536000; includeSubDomains"
+                },
+                {
+                  "key": "vary",
+                  "value": "Accept-Encoding"
+                },
+                {
+                  "key": "x-content-type-options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "x-dns-prefetch-control",
+                  "value": "off"
+                },
+                {
+                  "key": "x-download-options",
+                  "value": "noopen"
+                },
+                {
+                  "key": "x-frame-options",
+                  "value": "SAMEORIGIN"
+                },
+                {
+                  "key": "x-permitted-cross-domain-policies",
+                  "value": "none"
+                },
+                {
+                  "key": "x-render-origin-server",
+                  "value": "Render"
+                },
+                {
+                  "key": "x-xss-protection",
+                  "value": "0"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "a6565d391ccc613f-BOM"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"count\": 3,\n    \"applications\": [\n        {\n            \"_id\": \"6b1440c82bf1e3338254fce2\",\n            \"user\": \"6b1438d59fb145982d904659\",\n            \"job\": {\n                \"_id\": \"6b143e5b55ebc8b3dce58029\",\n                \"title\": \"UI/UX Designer\",\n                \"company\": \"Designly Studio\",\n                \"location\": \"Remote\",\n                \"type\": \"Contract\"\n            },\n            \"resume\": {\n                \"_id\": \"6b1440962bf1e3338254fce1\",\n                \"originalName\": \"Darshan_Prajapati_Resume.pdf\",\n                \"mimeType\": \"application/pdf\",\n                \"size\": 226805\n            },\n            \"status\": \"Applied\",\n            \"createdAt\": \"2026-12-05T16:50:16.389Z\",\n            \"updatedAt\": \"2026-12-05T16:50:16.389Z\",\n            \"__v\": 0\n        },\n        {\n            \"_id\": \"6b143a459fb145982d90465d\",\n            \"user\": \"6b1438d59fb145982d904659\",\n            \"job\": null,\n            \"resume\": {\n                \"_id\": \"6b14397d9fb145982d90465a\",\n                \"originalName\": \"Darshan_Prajapati_Resume.pdf\",\n                \"mimeType\": \"application/pdf\",\n                \"size\": 226805\n            },\n            \"status\": \"Applied\",\n            \"createdAt\": \"2026-12-05T16:22:29.679Z\",\n            \"updatedAt\": \"2026-12-05T16:22:29.679Z\",\n            \"__v\": 0\n        },\n        {\n            \"_id\": \"6b1439e29fb145982d90465c\",\n            \"user\": \"6b1438d59fb145982d904659\",\n            \"job\": null,\n            \"resume\": {\n                \"_id\": \"6b14397d9fb145982d90465a\",\n                \"originalName\": \"Darshan_Prajapati_Resume.pdf\",\n                \"mimeType\": \"application/pdf\",\n                \"size\": 226805\n            },\n            \"status\": \"Applied\",\n            \"createdAt\": \"2026-12-05T16:20:50.284Z\",\n            \"updatedAt\": \"2026-12-05T16:20:50.284Z\",\n            \"__v\": 0\n        }\n    ]\n}"
+            }
+          ]
         }
       ]
     },
@@ -285,12 +419,9 @@
           "formdata": []
         },
         "url": {
-          "raw": "https://job-portal-api-ayob.onrender.com/health",
-          "protocol": "https",
+          "raw": "{{baseUrl}}/health",
           "host": [
-            "job-portal-api-ayob",
-            "onrender",
-            "com"
+            "{{baseUrl}}"
           ],
           "path": [
             "health"
