@@ -25,9 +25,7 @@ app.get("/health", (req, res) => res.json({ status: "ok" }));
 const authLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 50 });
 
 app.use("/api/auth", authLimiter, require("./routes/auth"));
-// app.use("/api/resume", require("./routes/resume"));
-// app.use("/api/jobs", require("./routes/jobs"));
-// app.use("/api/applications", require("./routes/applications"));
+app.use("/api/resume", require("./routes/resume"));
 
 app.use(notFound);
 app.use(errorHandler);
